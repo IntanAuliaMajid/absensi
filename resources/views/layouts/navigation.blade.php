@@ -5,19 +5,41 @@
             <div class="flex ">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
+                    @can('manage-system')
+                        <a href="{{ route('admin.dashboard') }}">
+                            <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        </a>
+                    @elseif (Auth::user()->can('view-dosen-dashboard'))
+                        <a href="{{ route('dosen.dashboard') }}">
+                            <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        </a>
+                    @else
+                        <a href="{{ route('dashboard') }}">
+                            <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                        </a>
+                    @endcan
                 </div>
 
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
 
-                    @can('view-matakuliah')
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    @php
+                        // Dashboard link should point to the appropriate dashboard based on permission
+                        // Only match the specific dashboard route, not all admin/dosen routes
+                        if(auth()->user()->can('manage-system')) {
+                            $dashboardRoute = route('admin.dashboard');
+                            $isActive = request()->routeIs('admin.dashboard');
+                        } elseif(auth()->user()->can('view-dosen-dashboard')) {
+                            $dashboardRoute = route('dosen.dashboard');
+                            $isActive = request()->routeIs('dosen.dashboard');
+                        } else {
+                            $dashboardRoute = route('dashboard');
+                            $isActive = request()->routeIs('dashboard');
+                        }
+                    @endphp
+                    <x-nav-link :href="$dashboardRoute" :active="$isActive">
                         {{ __('Dashboard') }}
                     </x-nav-link>
-                    @endcan
                     <!-- <x-nav-link :href="route('absensi')" :active="request()->routeIs('absensi' ,'input.absensi', 'absensi.edit')">
                         {{ __('Absensi') }}
                     </x-nav-link> -->
@@ -98,13 +120,19 @@
     <!-- Responsive Navigation Menu -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            @php
+                if(auth()->user()->can('manage-system')) {
+                    $r = route('admin.dashboard'); $a = request()->routeIs('admin.dashboard');
+                } elseif(auth()->user()->can('view-dosen-dashboard')) {
+                    $r = route('dosen.dashboard'); $a = request()->routeIs('dosen.dashboard');
+                } else {
+                    $r = route('dashboard'); $a = request()->routeIs('dashboard');
+                }
+            @endphp
+            <x-responsive-nav-link :href="$r" :active="$a">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
             @can('manage-system')
-            <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.permissions.index')" :active="request()->routeIs('admin.permissions.*')">
                 {{ __('Permission') }}
             </x-responsive-nav-link>

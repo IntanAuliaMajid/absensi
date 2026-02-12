@@ -28,6 +28,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Ambil user yang baru login
+        $user = auth()->user();
+
+        // Logika Pengalihan Berdasarkan Role/Permission
+        if ($user->hasPermissionTo('manage-system')) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->hasPermissionTo('view-dosen-dashboard')) {
+            return redirect()->route('dosen.dashboard');
+        }
+
+        // Default untuk Mahasiswa atau role lainnya
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

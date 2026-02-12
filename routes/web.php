@@ -35,22 +35,6 @@ Route::get('/absensi-input', function () {
 Route::get('/absensi', [AbsensiController::class, 'index'])
     ->middleware('auth','can:lihat absensi')->name('absensi');
 
-Route::get('/absensi/create', [AbsensiController::class, 'create'])
-    ->middleware('auth','permission:input absensi')->name('input.absensi');
-
-Route::post('/absensi', [AbsensiController::class, 'store'])
-    ->middleware('auth','permission:input absensi')->name('absensi.index');
-
-Route::delete('/absensi/{id}', [AbsensiController::class, 'destroy'])
-    ->middleware('auth','permission:hapus absensi')->name('absensi.hapus');
-
-Route::get('/absensi/{id}/edit', [AbsensiController::class, 'edit'])
-    ->middleware('auth','permission:edit absensi')->name('absensi.edit');
-
-Route::put('/absensi/{id}', [AbsensiController::class, 'update'])
-    ->middleware('auth','permission:edit absensi')
-    ->name('absensi.update');
-
 
 // Route Baruuuuuuu
 Route::middleware(['auth'])->group(function () {

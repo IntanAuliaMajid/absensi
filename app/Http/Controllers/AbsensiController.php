@@ -13,60 +13,7 @@ use App\Models\Krs;
 
 class AbsensiController extends Controller
 {
-    // public function index()
-    // {
-    //     $absensis = Absensi::all();
-    //     return view('absensi.index', compact('absensis'));
-    // }
-
-    // public function create()
-    // {
-    //     return view('absensi.create');
-    // }
-
-    // public function store(Request $request)
-    // {
-    //     $validated = $request->validate([
-    //         'nama_mahasiswa' => 'required|string|max:100',
-    //         'tanggal' => 'required',
-    //         'status' => 'required',
-    //     ]);
-    //     Absensi::create([
-    //         'nama_mahasiswa' => $validated['nama_mahasiswa'],
-    //         'tanggal' => $validated['tanggal'],
-    //         'status' => $validated['status'],
-    //     ]);
-
-    //     return redirect('/absensi');
-    // }
-
-    // public function destroy($id)
-    // {
-    //     Absensi::find($id)->delete();
-    //     return back();
-    // }
-
-    // public function edit($id)
-    // {
-    //     $absensi = Absensi::findOrFail($id);
-    //     return view('absensi.edit', compact('absensi'));
-    // }
-
-    // public function update(Request $request, $id)
-    // {
-    //     $request->validate([
-    //         'nama_mahasiswa' => 'required',
-    //         'tanggal' => 'required|date',
-    //         'status' => 'required',
-    //     ]);
-
-    //     $absensi = Absensi::findOrFail($id);
-    //     $absensi->update($request->all());
-
-    //     return redirect()->route('absensi.index')
-    //         ->with('success', 'Data absensi berhasil diupdate');
-    // }
-     public function index()
+    public function index()
     {
         $krs = Krs::with([
                     'user',
