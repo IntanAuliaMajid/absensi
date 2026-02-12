@@ -60,28 +60,28 @@ Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth'])->group(function () {
 
     Route::get('/dosen', [DosenController::class, 'dashboard'])
-        ->middleware('permission:view-dosen-dashboard')
+        ->middleware('can:view-dosen-dashboard')
         ->name('dosen.dashboard');
 
     Route::get('/dosen/kelas/{id}', [DosenController::class, 'kelasDetail'])
-        ->middleware('permission:view-class-details')
+        ->middleware('can:view-class-details')
         ->name('dosen.kelas-detail');
 
     Route::patch('/dosen/qr/{id}/toggle', [DosenController::class, 'toggleQRCode'])
-        ->middleware('permission:toggle-qr-activation')
+        ->middleware('can:toggle-qr-activation')
         ->name('dosen.toggle-qr');
 
     Route::get('/dosen/qr/{id}/display', [DosenController::class, 'displayQR'])
-        ->middleware('permission:display-qr-code')
+        ->middleware('can:display-qr-code')
         ->name('dosen.display-qr');
 
     Route::get('/dosen/attendance/{id}', [DosenController::class, 'attendanceList'])
-        ->middleware('permission:view-attendance-list')
+        ->middleware('can:view-attendance-list')
         ->name('dosen.attendance-list');
 });
 
 // Admin Routes
-Route::middleware(['auth', 'permission:manage-system'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'can:manage-system'])->prefix('admin')->name('admin.')->group(function () {
     
     Route::get('/', [AdminController::class, 'dashboard'])
         ->name('dashboard');

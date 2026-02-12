@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
             // MatakuliahSeeder::class,
             // DosenSeeder::class,
             // KelasSeeder::class,
-            // KrsSeeder::class,
+            KrsSeeder::class,
             // PertemuanSeeder::class
         ]);
     }
